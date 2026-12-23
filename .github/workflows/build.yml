@@ -1,0 +1,53 @@
+name: Build APK 64 bits
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Liberer de l'espace disque
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost
+
+      # SDK dans un dossier accessible en ecriture (celui de GitHub est protege)
+      - name: Preparer le SDK Android
+        run: |
+          mkdir -p "$HOME/Android/Sdk"
+          echo "ANDROID_HOME=$HOME/Android/Sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$HOME/Android/Sdk" >> "$GITHUB_ENV"
+
+      - uses: flox/install-flox-action@v2
+
+      - name: Creer google-services.json
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            echo "$GOOGLE_SERVICES_JSON" > app/google-services.json
+          else
+            cat > app/google-services.json <<'JSON'
+          {"project_info":{"project_number":"123456789000","project_id":"dex-studio-local","storage_bucket":"dex-studio-local.appspot.com"},
+           "client":[{"client_info":{"mobilesdk_app_id":"1:123456789000:android:0000000000000000","android_client_info":{"package_name":"org.appdevforall.dexstudio"}},
+           "api_key":[{"current_key":"AIzaSy000000000000000000000000000000000"}]}],"configuration_version":"1"}
+          JSON
+          fi
+
+      # utile si les fichiers ont ete envoyes sans le droit d execution
+      - run: chmod +x gradlew
+
+      - name: Compiler
+        run: >-
+          flox activate -d flox/base -- ./gradlew :app:assembleV8Debug --no-daemon --max-workers=2
+          "-Dorg.gradle.jvmargs=-Xmx6g --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DexStudio-arm64
+          path: app/build/outputs/apk/v8/debug/*.apk
+          if-no-files-found: error

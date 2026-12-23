@@ -1,0 +1,21 @@
+import com.itsaky.androidide.build.config.BuildConfig
+
+plugins {
+	alias(libs.plugins.android.library)
+}
+
+android {
+	namespace = "${BuildConfig.PACKAGE_NAME}.lsp.models"
+}
+
+dependencies {
+	implementation(libs.composite.fuzzysearch)
+
+	implementation(projects.common)
+
+	implementation(platform(libs.sora.bom))
+	implementation(libs.common.editor)
+	implementation(libs.androidx.appcompat)
+	implementation(libs.androidx.core.ktx)
+	implementation(libs.common.kotlin)
+}
