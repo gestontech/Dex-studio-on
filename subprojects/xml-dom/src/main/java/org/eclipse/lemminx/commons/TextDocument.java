@@ -9,8 +9,8 @@
  */
 package org.eclipse.lemminx.commons;
 
-import org.appdevforall.dexstudio.models.Position;
-import org.appdevforall.dexstudio.models.Range;
+import org.appdevforall.codeonthego.models.Position;
+import org.appdevforall.codeonthego.models.Range;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;

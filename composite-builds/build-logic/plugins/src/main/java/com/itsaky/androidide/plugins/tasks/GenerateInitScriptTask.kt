@@ -95,7 +95,7 @@ abstract class GenerateInitScriptTask : DefaultTask() {
 					}
 				}
 
-				apply plugin: org.appdevforall.dexstudio.gradle.AndroidIDEInitScriptPlugin
+				apply plugin: org.appdevforall.codeonthego.gradle.AndroidIDEInitScriptPlugin
 				""".trimIndent(),
 			)
 		}

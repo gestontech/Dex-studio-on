@@ -58,7 +58,7 @@
 
 			</com.google.android.material.card.MaterialCardView>
 
-			<org.appdevforall.dexstudio.ui.BottomInsetHeightDistributor
+			<org.appdevforall.codeonthego.ui.BottomInsetHeightDistributor
 				android:id="@+id/height_distributor"
 				android:layout_width="0dp"
 				android:layout_height="wrap_content"

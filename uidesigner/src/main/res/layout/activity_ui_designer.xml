@@ -5,7 +5,7 @@
 	PURPOSE. See the ~ GNU General Public License for more details. ~ ~ You should have received a copy of the GNU General Public
 	License ~ along with AndroidIDE. If not, see <https://www.gnu.org/licenses/>. -->
 
-<org.appdevforall.dexstudio.ui.ContentTranslatingDrawerLayout
+<org.appdevforall.codeonthego.ui.ContentTranslatingDrawerLayout
 	xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:app="http://schemas.android.com/apk/res-auto"
 	xmlns:tools="http://schemas.android.com/tools"
@@ -36,7 +36,7 @@
 
 		<androidx.fragment.app.FragmentContainerView
 			android:id="@+id/workspace"
-			android:name="org.appdevforall.dexstudio.uidesigner.fragments.DesignerWorkspaceFragment"
+			android:name="org.appdevforall.codeonthego.uidesigner.fragments.DesignerWorkspaceFragment"
 			android:layout_width="match_parent"
 			android:layout_height="match_parent"
 			app:layout_behavior="com.google.android.material.appbar.AppBarLayout$ScrollingViewBehavior"
@@ -52,7 +52,7 @@
 
 		<androidx.fragment.app.FragmentContainerView
 			android:id="@+id/widgets_fragment"
-			android:name="org.appdevforall.dexstudio.uidesigner.fragments.WidgetsListFragment"
+			android:name="org.appdevforall.codeonthego.uidesigner.fragments.WidgetsListFragment"
 			android:layout_width="match_parent"
 			android:layout_height="match_parent"
 			tools:layout="@layout/fragment_ui_widgets" />
@@ -75,7 +75,7 @@
 				android:layout_height="match_parent"
 				android:fillViewport="true">
 
-				<org.appdevforall.dexstudio.uidesigner.views.LayoutHierarchyView
+				<org.appdevforall.codeonthego.uidesigner.views.LayoutHierarchyView
 					android:id="@+id/hierarchy"
 					android:layout_width="wrap_content"
 					android:layout_height="match_parent"
@@ -87,4 +87,4 @@
 
 	</com.google.android.material.navigation.NavigationView>
 
-</org.appdevforall.dexstudio.ui.ContentTranslatingDrawerLayout>
+</org.appdevforall.codeonthego.ui.ContentTranslatingDrawerLayout>

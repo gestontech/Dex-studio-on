@@ -71,7 +71,7 @@ fun Test.passGradleUserHome() {
 	jvmArgumentProviders.add(CommandLineArgumentProvider { listOf("-Ddexstudio.test.gradleUserHome=$gradleUserHomePath") })
 }
 
-val sqliteReleaseApkTestClass = "org.appdevforall.dexstudio.gradle.SqliteReleaseApkTest"
+val sqliteReleaseApkTestClass = "org.appdevforall.codeonthego.gradle.SqliteReleaseApkTest"
 
 tasks.named<Test>("test") {
 	useJUnitPlatform()

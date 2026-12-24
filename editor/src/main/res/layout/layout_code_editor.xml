@@ -24,7 +24,7 @@
 		app:layout_constraintTop_toTopOf="parent"
 		tools:progress="50" />
 
-	<org.appdevforall.dexstudio.editor.ui.IDEEditor
+	<org.appdevforall.codeonthego.editor.ui.IDEEditor
 		android:id="@+id/editor"
 		android:layout_width="0dp"
 		android:layout_height="0dp"

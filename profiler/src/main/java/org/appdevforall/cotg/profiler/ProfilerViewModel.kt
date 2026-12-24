@@ -14,7 +14,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.appdevforall.dexstudio.profiler.R
+import org.appdevforall.codeonthego.profiler.R
 import org.appdevforall.cotg.profiler.aidl.ICpuProfileObserver
 import org.appdevforall.cotg.profiler.aidl.IProcessListObserver
 import org.appdevforall.cotg.profiler.aidl.IProfilerService

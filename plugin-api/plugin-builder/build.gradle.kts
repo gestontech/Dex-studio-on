@@ -3,7 +3,7 @@ plugins {
 	`maven-publish`
 }
 
-group = "org.appdevforall.dexstudio.plugins"
+group = "org.appdevforall.codeonthego.plugins"
 version = "1.0.0"
 
 dependencies {
@@ -27,8 +27,8 @@ tasks.withType<Test>().configureEach {
 gradlePlugin {
 	plugins {
 		create("pluginBuilder") {
-			id = "org.appdevforall.dexstudio.plugins.build"
-			implementationClass = "org.appdevforall.dexstudio.plugins.build.PluginBuilder"
+			id = "org.appdevforall.codeonthego.plugins.build"
+			implementationClass = "org.appdevforall.codeonthego.plugins.build.PluginBuilder"
 			displayName = "Dex studio Plugin Builder"
 			description = "Gradle plugin for building Dex studio plugins"
 		}

@@ -554,23 +554,23 @@ tasks.register<JacocoReport>("jacocoAggregateReport") {
 val androidSQLiteAllowedFiles =
 	setOf(
 		// The one place that chooses between our SQLite and, for Robolectric's unit tests, Android's
-		"dexstudio-sqlite/src/main/kotlin/org/appdevforall/dexstudio/sqlite/DexStudioSQLite.kt",
+		"dexstudio-sqlite/src/main/kotlin/org/appdevforall/codeonthego/sqlite/DexStudioSQLite.kt",
 		// documentation.db and its readers move in a later ADFA-7451 pull request; WebServer.kt also
 		// reads RecentProject_database, which moves in the last one.
-		"app/src/main/java/org/appdevforall/dexstudio/localWebServer/WebServer.kt",
-		"common/src/main/java/org/appdevforall/dexstudio/documentation/DatabaseTemplateLoader.kt",
-		"common/src/main/java/org/appdevforall/dexstudio/documentation/DocumentationContentSource.kt",
-		"common/src/main/java/org/appdevforall/dexstudio/utils/DatabaseVersionResolver.kt",
-		"common/src/main/java/org/appdevforall/dexstudio/utils/DocumentationCompression.kt",
-		"idetooltips/src/main/java/org/appdevforall/dexstudio/idetooltips/ToolTipManager.kt",
-		"idetooltips/src/main/java/org/appdevforall/dexstudio/idetooltips/TooltipQuery.kt",
-		"plugin-manager/src/main/kotlin/org/appdevforall/dexstudio/plugins/manager/documentation/ExtensionToContentTypeResolver.kt",
-		"plugin-manager/src/main/kotlin/org/appdevforall/dexstudio/plugins/manager/documentation/PluginDocumentationManager.kt",
-		"plugin-manager/src/main/kotlin/org/appdevforall/dexstudio/plugins/manager/documentation/PluginTooltipTables.kt",
+		"app/src/main/java/org/appdevforall/codeonthego/localWebServer/WebServer.kt",
+		"common/src/main/java/org/appdevforall/codeonthego/documentation/DatabaseTemplateLoader.kt",
+		"common/src/main/java/org/appdevforall/codeonthego/documentation/DocumentationContentSource.kt",
+		"common/src/main/java/org/appdevforall/codeonthego/utils/DatabaseVersionResolver.kt",
+		"common/src/main/java/org/appdevforall/codeonthego/utils/DocumentationCompression.kt",
+		"idetooltips/src/main/java/org/appdevforall/codeonthego/idetooltips/ToolTipManager.kt",
+		"idetooltips/src/main/java/org/appdevforall/codeonthego/idetooltips/TooltipQuery.kt",
+		"plugin-manager/src/main/kotlin/org/appdevforall/codeonthego/plugins/manager/documentation/ExtensionToContentTypeResolver.kt",
+		"plugin-manager/src/main/kotlin/org/appdevforall/codeonthego/plugins/manager/documentation/PluginDocumentationManager.kt",
+		"plugin-manager/src/main/kotlin/org/appdevforall/codeonthego/plugins/manager/documentation/PluginTooltipTables.kt",
 		// Not Dex studio's databases (ADFA-7138): the runtime is injected into apps built with Dex studio, which
 		// have no :dexstudio-sqlite, and the rewriter only matches openOrCreateDatabase calls in their bytecode.
 		"subprojects/sqlite-rewrite-runtime/src/main/java/org/appdevforall/sqliterewrite/SqliteRewriteRuntime.java",
-		"gradle-plugin/src/main/java/org/appdevforall/dexstudio/gradle/sqlite/SqliteRewriter.kt",
+		"gradle-plugin/src/main/java/org/appdevforall/codeonthego/gradle/sqlite/SqliteRewriter.kt",
 	)
 
 val checkAndroidSQLiteUses by tasks.registering {
@@ -618,7 +618,7 @@ val checkAndroidSQLiteUses by tasks.registering {
 			}
 		if (violations.isNotEmpty()) {
 			throw GradleException(
-				"Use org.appdevforall.dexstudio.sqlite.DexStudioSQLite, not Android's SQLite (ADFA-7451):\n" +
+				"Use org.appdevforall.codeonthego.sqlite.DexStudioSQLite, not Android's SQLite (ADFA-7451):\n" +
 					violations.joinToString("\n"),
 			)
 		}

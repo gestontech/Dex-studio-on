@@ -28,7 +28,7 @@ plugins {
 }
 
 tasks.withType<Jar> {
-	manifest { attributes("Main-Class" to "org.appdevforall.dexstudio.tooling.impl.Main") }
+	manifest { attributes("Main-Class" to "org.appdevforall.codeonthego.tooling.impl.Main") }
 }
 
 // A Delete task, not the script's delete {}: that one runs while configuring, so a build

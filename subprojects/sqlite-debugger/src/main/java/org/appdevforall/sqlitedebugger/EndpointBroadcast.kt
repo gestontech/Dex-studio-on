@@ -15,8 +15,8 @@ internal object EndpointBroadcast {
 	// ACTION, EXTRA_TOKEN, EXTRA_PORT and EXTRA_SENDER repeat the constants of the same names in Dex
 	// studio's DebuggerEndpointValidation (:app), which this library cannot depend on. EndpointBroadcastTest here
 	// and DebuggerEndpointContractTest there pin the same values.
-	const val ACTION = "org.appdevforall.dexstudio.SQLITE_DEBUGGER_ENDPOINT"
-	const val DEXSTUDIO_PACKAGE = "org.appdevforall.dexstudio"
+	const val ACTION = "org.appdevforall.codeonthego.SQLITE_DEBUGGER_ENDPOINT"
+	const val DEXSTUDIO_PACKAGE = "org.appdevforall.codeonthego"
 	const val EXTRA_TOKEN = "token"
 	const val EXTRA_PORT = "port"
 	const val EXTRA_SENDER = "sender"

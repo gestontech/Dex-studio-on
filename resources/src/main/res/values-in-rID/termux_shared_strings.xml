@@ -79,7 +79,7 @@
 		Hal ini mungkin karena Anda belum menginstal atau menyiapkan aplikasi Dex studio, atau
 		aplikasi Dex studio dan aplikasi %1$s memiliki tanda tangan APK yang berbeda karena keduanya diinstal dari sumber yang
 		berbeda.
-		Hal ini juga bisa terjadi karena direktori $PREFIX Dex studio \"/data/data/org.appdevforall.dexstudio/files/usr\"
+		Hal ini juga bisa terjadi karena direktori $PREFIX Dex studio \"/data/data/org.appdevforall.codeonthego/files/usr\"
 		tidak
 		ada atau tidak
 		memiliki izin baca, tulis, dan eksekusi.</string>

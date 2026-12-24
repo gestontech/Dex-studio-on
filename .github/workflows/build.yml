@@ -41,7 +41,7 @@ jobs:
           else
             cat > app/google-services.json <<'JSON'
           {"project_info":{"project_number":"123456789000","project_id":"dex-studio-local","storage_bucket":"dex-studio-local.appspot.com"},
-           "client":[{"client_info":{"mobilesdk_app_id":"1:123456789000:android:0000000000000000","android_client_info":{"package_name":"org.appdevforall.dexstudio"}},
+           "client":[{"client_info":{"mobilesdk_app_id":"1:123456789000:android:0000000000000000","android_client_info":{"package_name":"org.appdevforall.codeonthego"}},
            "api_key":[{"current_key":"AIzaSy000000000000000000000000000000000"}]}],"configuration_version":"1"}
           JSON
           fi
@@ -54,6 +54,20 @@ jobs:
         run: |
           set -o pipefail
           flox activate -d flox/base -- ./gradlew :app:assembleV8Debug --no-daemon --stacktrace 2>&1 | tee build.log
+
+      - name: Creer le fichier de ressources
+        shell: bash
+        run: |
+          set -o pipefail
+          flox activate -d flox/base -- ./gradlew :app:assetsDownloadDebug --no-daemon 2>&1 | tee build.log
+          flox activate -d flox/base -- ./gradlew :app:assembleV8Assets --no-daemon --stacktrace 2>&1 | tee build.log
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: assets-arm64-v8a
+          path: app/build/outputs/assets/assets-arm64-v8a.zip
+          compression-level: 0
+          if-no-files-found: error
 
       - name: Afficher l'erreur
         if: failure()

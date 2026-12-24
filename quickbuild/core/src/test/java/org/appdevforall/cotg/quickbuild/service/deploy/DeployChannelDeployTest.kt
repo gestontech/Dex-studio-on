@@ -9,7 +9,7 @@ import com.google.common.truth.Truth.assertThat
 import kotlinx.coroutines.async
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
-import org.appdevforall.dexstudio.quickbuild.IQuickBuildTarget
+import org.appdevforall.codeonthego.quickbuild.IQuickBuildTarget
 import org.appdevforall.cotg.quickbuild.service.telemetry.report
 import org.junit.jupiter.api.Test
 

@@ -8,7 +8,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import org.appdevforall.dexstudio.app.BaseApplication.Companion.baseInstance
+import org.appdevforall.codeonthego.app.BaseApplication.Companion.baseInstance
 
 object ShizukuSettings {
 	const val NAME: String = "settings"

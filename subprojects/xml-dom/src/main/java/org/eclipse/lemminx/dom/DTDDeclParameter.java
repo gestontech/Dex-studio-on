@@ -13,7 +13,7 @@
  *******************************************************************************/
 package org.eclipse.lemminx.dom;
 
-import org.appdevforall.dexstudio.models.Range;
+import org.appdevforall.codeonthego.models.Range;
 
 import org.eclipse.lemminx.utils.XMLPositionUtility;
 

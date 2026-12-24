@@ -57,8 +57,8 @@ val RESTART_SENSITIVE_KINDS: Set<ComponentKind> =
  */
 val DEXSTUDIO_INJECTED_COMPONENTS: Set<String> =
 	setOf(
-		"org.appdevforall.dexstudio.logsender.LogSenderService",
-		"org.appdevforall.dexstudio.logsender.utils.LogSenderInstaller",
+		"org.appdevforall.codeonthego.logsender.LogSenderService",
+		"org.appdevforall.codeonthego.logsender.utils.LogSenderInstaller",
 	)
 
 /**

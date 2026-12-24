@@ -8,7 +8,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
-import org.appdevforall.dexstudio.quickbuild.IQuickBuildTarget
+import org.appdevforall.codeonthego.quickbuild.IQuickBuildTarget
 import org.appdevforall.cotg.quickbuild.service.telemetry.report
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test

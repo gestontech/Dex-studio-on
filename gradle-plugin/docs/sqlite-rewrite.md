@@ -1,7 +1,7 @@
 # SQLite rewrite (ADFA-7138)
 
 When `dexstudio.sqliteDebugger=true`, the Gradle plugin registers an AGP class transform
-(`org.appdevforall.dexstudio.gradle.sqlite.SqliteRewriteVisitorFactory`, scope ALL, every variant) that moves
+(`org.appdevforall.codeonthego.gradle.sqlite.SqliteRewriteVisitorFactory`, scope ALL, every variant) that moves
 the app's and its libraries' classes from `android.database.sqlite` to requery 3.49.0, so debug and release
 run the same SQLite. User source does not change.
 

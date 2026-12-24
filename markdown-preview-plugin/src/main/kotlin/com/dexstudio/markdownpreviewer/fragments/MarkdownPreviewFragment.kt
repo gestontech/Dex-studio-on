@@ -34,9 +34,9 @@ import io.noties.markwon.linkify.LinkifyPlugin
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.appdevforall.dexstudio.plugins.base.PluginFragmentHelper
-import org.appdevforall.dexstudio.plugins.services.IdeFileService
-import org.appdevforall.dexstudio.plugins.services.IdeProjectService
+import org.appdevforall.codeonthego.plugins.base.PluginFragmentHelper
+import org.appdevforall.codeonthego.plugins.services.IdeFileService
+import org.appdevforall.codeonthego.plugins.services.IdeProjectService
 import java.io.File
 
 class MarkdownPreviewFragment : Fragment() {

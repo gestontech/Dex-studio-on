@@ -1,4 +1,4 @@
-package org.appdevforall.dexstudio.test;
+package org.appdevforall.codeonthego.test;
 
 public class GenerateSettersAndGettersTest_template {
 

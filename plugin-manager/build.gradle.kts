@@ -14,7 +14,7 @@ android {
 
 kotlin {
 	compilerOptions {
-		optIn.add("org.appdevforall.dexstudio.plugins.base.InternalPluginApi")
+		optIn.add("org.appdevforall.codeonthego.plugins.base.InternalPluginApi")
 	}
 }
 

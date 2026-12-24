@@ -42,7 +42,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.newSingleThreadContext
-import org.appdevforall.dexstudio.syntax.colorschemes.SchemeAndroidIDE
+import org.appdevforall.codeonthego.syntax.colorschemes.SchemeAndroidIDE
 import org.slf4j.LoggerFactory
 import java.util.concurrent.CancellationException
 import java.util.concurrent.LinkedBlockingQueue

@@ -10,7 +10,7 @@
  */
 package org.eclipse.lemminx.dom;
 
-import org.appdevforall.dexstudio.models.Range;
+import org.appdevforall.codeonthego.models.Range;
 
 /** Target range API. */
 public interface TargetRange {

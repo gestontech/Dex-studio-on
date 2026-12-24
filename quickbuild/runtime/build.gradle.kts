@@ -68,23 +68,23 @@ tasks.register<JacocoReport>("jacocoTestReport") {
 		fileTree(
 			layout.buildDirectory.dir("intermediates/javac/v8Debug/compileV8DebugJavaWithJavac/classes"),
 		) {
-			exclude("org/appdevforall/dexstudio/quickbuild/IQuickBuild*")
+			exclude("org/appdevforall/codeonthego/quickbuild/IQuickBuild*")
 			// Binder host service: payload fds, Handler/Looper, activity relaunch orchestration.
-			exclude("org/appdevforall/dexstudio/quickbuild/runtime/QuickBuildRuntime*")
+			exclude("org/appdevforall/codeonthego/quickbuild/runtime/QuickBuildRuntime*")
 			// ServiceConnection bind/reconnect to Dex studio; binder death + rebind only happen on-device.
-			exclude("org/appdevforall/dexstudio/quickbuild/runtime/QuickBuildClient*")
+			exclude("org/appdevforall/codeonthego/quickbuild/runtime/QuickBuildClient*")
 			// Framework-instantiated AppComponentFactory (Activity/Service/Provider hooks).
-			exclude("org/appdevforall/dexstudio/quickbuild/runtime/QuickBuildAppComponentFactory*")
+			exclude("org/appdevforall/codeonthego/quickbuild/runtime/QuickBuildAppComponentFactory*")
 			// InMemoryDexClassLoader (ART-only) + /proc + android.os.Process boot path; not
 			// splittable without moving prod code around - the generation-gate logic it defers
 			// to (Generations, PayloadPersistence, PersistedSelection) is JVM-tested.
-			exclude("org/appdevforall/dexstudio/quickbuild/runtime/PayloadStore*")
+			exclude("org/appdevforall/codeonthego/quickbuild/runtime/PayloadStore*")
 			// API 30+ ResourcesLoader/ResourcesProvider attach; framework Resources objects only.
-			exclude("org/appdevforall/dexstudio/quickbuild/runtime/ResourceStore*")
+			exclude("org/appdevforall/codeonthego/quickbuild/runtime/ResourceStore*")
 			// Overlay banner View/TextView UI (UI is DoD-exempt; OverlayState text model is JVM-tested).
-			exclude("org/appdevforall/dexstudio/quickbuild/runtime/StatusOverlay*")
+			exclude("org/appdevforall/codeonthego/quickbuild/runtime/StatusOverlay*")
 			// Application.ActivityLifecycleCallbacks census over real Activity instances.
-			exclude("org/appdevforall/dexstudio/quickbuild/runtime/ActivityTracker*")
+			exclude("org/appdevforall/codeonthego/quickbuild/runtime/ActivityTracker*")
 		},
 	)
 	sourceDirectories.setFrom(files("src/main/java"))

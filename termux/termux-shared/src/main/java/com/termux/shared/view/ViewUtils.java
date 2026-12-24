@@ -15,8 +15,8 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AppCompatActivity;
 
-import org.appdevforall.dexstudio.window.WindowManager;
-import org.appdevforall.dexstudio.window.WindowMetrics;
+import org.appdevforall.codeonthego.window.WindowManager;
+import org.appdevforall.codeonthego.window.WindowMetrics;
 import com.termux.shared.logger.Logger;
 
 public class ViewUtils {

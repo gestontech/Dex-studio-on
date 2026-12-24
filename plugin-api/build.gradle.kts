@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-	namespace = "org.appdevforall.dexstudio.plugins.api"
+	namespace = "org.appdevforall.codeonthego.plugins.api"
 	compileSdk = 36
 
 	defaultConfig {
@@ -38,8 +38,8 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach 
 }
 
 configureApiDump("release") {
-	ignoredClasses.add("org.appdevforall.dexstudio.plugins.api.BuildConfig")
-	nonPublicMarkers.add("org.appdevforall.dexstudio.plugins.base.InternalPluginApi")
+	ignoredClasses.add("org.appdevforall.codeonthego.plugins.api.BuildConfig")
+	nonPublicMarkers.add("org.appdevforall.codeonthego.plugins.base.InternalPluginApi")
 }
 
 dependencies {

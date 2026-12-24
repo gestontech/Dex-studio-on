@@ -25,7 +25,7 @@ import com.example.sampleplugin.viewmodel.ApkAnalyzerViewModel
 import com.example.sampleplugin.viewmodel.ApkParseResult
 import com.google.android.material.color.MaterialColors
 import kotlinx.coroutines.launch
-import org.appdevforall.dexstudio.plugins.base.PluginFragmentHelper
+import org.appdevforall.codeonthego.plugins.base.PluginFragmentHelper
 
 data class TableSection(
 	val title: String,

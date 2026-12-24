@@ -3,17 +3,17 @@ package com.example.sampleplugin
 import androidx.fragment.app.Fragment
 import com.example.sampleplugin.R
 import com.example.sampleplugin.fragments.ApkAnalyzerFragment
-import org.appdevforall.dexstudio.plugins.IPlugin
-import org.appdevforall.dexstudio.plugins.PluginContext
-import org.appdevforall.dexstudio.plugins.extensions.EditorTabExtension
-import org.appdevforall.dexstudio.plugins.extensions.EditorTabItem
-import org.appdevforall.dexstudio.plugins.extensions.FileOpenExtension
-import org.appdevforall.dexstudio.plugins.extensions.FileTabMenuItem
-import org.appdevforall.dexstudio.plugins.extensions.MenuItem
-import org.appdevforall.dexstudio.plugins.extensions.NavigationItem
-import org.appdevforall.dexstudio.plugins.extensions.TabItem
-import org.appdevforall.dexstudio.plugins.extensions.UIExtension
-import org.appdevforall.dexstudio.plugins.services.IdeEditorTabService
+import org.appdevforall.codeonthego.plugins.IPlugin
+import org.appdevforall.codeonthego.plugins.PluginContext
+import org.appdevforall.codeonthego.plugins.extensions.EditorTabExtension
+import org.appdevforall.codeonthego.plugins.extensions.EditorTabItem
+import org.appdevforall.codeonthego.plugins.extensions.FileOpenExtension
+import org.appdevforall.codeonthego.plugins.extensions.FileTabMenuItem
+import org.appdevforall.codeonthego.plugins.extensions.MenuItem
+import org.appdevforall.codeonthego.plugins.extensions.NavigationItem
+import org.appdevforall.codeonthego.plugins.extensions.TabItem
+import org.appdevforall.codeonthego.plugins.extensions.UIExtension
+import org.appdevforall.codeonthego.plugins.services.IdeEditorTabService
 import java.io.File
 
 /**

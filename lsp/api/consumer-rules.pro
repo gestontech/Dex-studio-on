@@ -1,1 +1,1 @@
--keep class org.appdevforall.dexstudio.lsp.debug.model.ThreadState { *; }
+-keep class org.appdevforall.codeonthego.lsp.debug.model.ThreadState { *; }

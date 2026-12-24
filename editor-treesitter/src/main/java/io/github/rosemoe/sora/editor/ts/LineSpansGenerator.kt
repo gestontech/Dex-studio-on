@@ -64,8 +64,8 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
-import org.appdevforall.dexstudio.plugins.extensions.DecorationSpan
-import org.appdevforall.dexstudio.syntax.decoration.EditorDecorationRegistry
+import org.appdevforall.codeonthego.plugins.extensions.DecorationSpan
+import org.appdevforall.codeonthego.syntax.decoration.EditorDecorationRegistry
 import java.util.TreeMap
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors

@@ -17,8 +17,8 @@
  */
 package org.eclipse.lemminx.dom;
 
-import org.appdevforall.dexstudio.models.Position;
-import org.appdevforall.dexstudio.models.Range;
+import org.appdevforall.codeonthego.models.Position;
+import org.appdevforall.codeonthego.models.Range;
 
 import java.net.URI;
 import java.net.URISyntaxException;

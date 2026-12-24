@@ -12,8 +12,8 @@
  */
 package org.eclipse.lemminx.utils;
 
-import org.appdevforall.dexstudio.models.Position;
-import org.appdevforall.dexstudio.models.Range;
+import org.appdevforall.codeonthego.models.Position;
+import org.appdevforall.codeonthego.models.Range;
 
 import java.util.List;
 import java.util.function.Predicate;

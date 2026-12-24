@@ -54,7 +54,7 @@
 	<string name="error_termux_prefix_dir_path_not_accessible">Dex studio ऐप $PREFIX डायरेक्टरी %1$s ऐप द्वारा पहुंच योग्य नहीं है। ऐसा इसलिए हो सकता है
 		क्योंकि आपने Dex studio इंस्टॉल या सेटअप नहीं किया है; या Dex studio ऐप और %1$s ऐप दोनों के एपीके
 		हस्ताक्षर अलग-अलग हैं क्योंकि आप दोनों ऐप को अलग-अलग स्रोतों से इंस्टॉल करने में कामयाब रहे हैं। ऐसा इसलिए भी हो
-		सकता है क्योंकि Dex studio $PREFIX निर्देशिका \"/data/data/org.appdevforall.dexstudio/files/usr\" मौजूद
+		सकता है क्योंकि Dex studio $PREFIX निर्देशिका \"/data/data/org.appdevforall.codeonthego/files/usr\" मौजूद
 		नहीं है
 		या पढ़ा नहीं है, अनुमतियाँ लिखें और निष्पादित करें।</string>
 	<!-- Miscellaneous -->

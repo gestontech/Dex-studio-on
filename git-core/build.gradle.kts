@@ -3,7 +3,7 @@ plugins {
 }
 
 android {
-	namespace = "org.appdevforall.dexstudio.git.core"
+	namespace = "org.appdevforall.codeonthego.git.core"
 }
 
 dependencies {

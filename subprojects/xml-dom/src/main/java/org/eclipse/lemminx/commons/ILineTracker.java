@@ -13,7 +13,7 @@
  *******************************************************************************/
 package org.eclipse.lemminx.commons;
 
-import org.appdevforall.dexstudio.models.Position;
+import org.appdevforall.codeonthego.models.Position;
 
 /**
  * A line tracker maps character positions to line numbers and vice versa. Initially the line
