@@ -75,6 +75,16 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Taille de l'APK (plus gros fichiers)
+        run: |
+          {
+            echo '### Taille'
+            echo '```'
+            ls -lh app/build/outputs/apk/v8/release/*.apk
+            unzip -lv app/build/outputs/apk/v8/release/*.apk | awk '$1 ~ /^[0-9]+$/ && NF>=8 {printf "%8.1f Mo  %s\n", $3/1048576, $8}' | sort -rn | head -20
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - uses: actions/upload-artifact@v4
         with:
           name: DexStudio-complet-arm64

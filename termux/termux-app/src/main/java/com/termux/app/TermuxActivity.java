@@ -194,9 +194,33 @@ public class TermuxActivity extends BaseIDEActivity implements ServiceConnection
         return getLayoutInflater().inflate(R.layout.activity_termux, null, false);
     }
 
+    /** Retire du message d'accueil la partie "Learn more" (liens) et l'ancien nom. */
+    private void hideLearnMoreInWelcomeMessage() {
+        String prefix = com.termux.shared.termux.TermuxConstants.TERMUX_PREFIX_DIR_PATH;
+        java.util.List<java.io.File> files = new java.util.ArrayList<>();
+        files.add(new java.io.File(prefix, "etc/motd"));
+        files.add(new java.io.File(prefix, "etc/motd.sh"));
+        java.io.File[] scripts = new java.io.File(prefix, "etc/profile.d").listFiles();
+        if (scripts != null) files.addAll(java.util.Arrays.asList(scripts));
+        for (java.io.File file : files) {
+            if (!file.isFile()) continue;
+            try {
+                java.nio.charset.Charset utf8 = java.nio.charset.StandardCharsets.UTF_8;
+                String text = new String(java.nio.file.Files.readAllBytes(file.toPath()), utf8);
+                String result = text
+                    .replaceAll("(?s)[^\\n]*Learn more:.*?CodeOnTheGo/issues[^\\n]*\\n?", "")
+                    .replace("Code on the Go", "Dex studio");
+                if (!result.equals(text)) java.nio.file.Files.write(file.toPath(), result.getBytes(utf8));
+            } catch (java.io.IOException e) {
+                Logger.logError(LOG_TAG, "Welcome message not updated: " + e.getMessage());
+            }
+        }
+    }
+
     @Override
     public void onCreate(Bundle savedInstanceState) {
         Logger.logDebug(LOG_TAG, "onCreate");
+        hideLearnMoreInWelcomeMessage();
         mIsOnResumeAfterOnCreate = true;
 
         if (savedInstanceState != null)

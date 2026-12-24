@@ -39,7 +39,7 @@ object BuildInfoUtils {
 	private val BUILD_INFO_HEADER by lazy {
 		val map =
 			mapOf(
-				"Version" to "v${BasicBuildInfo.formatVersion()} (${IDEApplication.instance.getAppVersionCode()})",
+				"Version" to "${BasicBuildInfo.formatVersion()} (${IDEApplication.instance.getAppVersionCode()})",
 				"CI Build" to BuildInfo.CI_BUILD,
 				"Branch" to BuildInfo.CI_GIT_BRANCH,
 				"Commit" to BuildInfo.CI_GIT_COMMIT_HASH,

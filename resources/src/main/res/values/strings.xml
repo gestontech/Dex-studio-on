@@ -1062,7 +1062,7 @@
 	<string name="file">File</string>
 	<string name="actions">Actions</string>
 	<string name="help">Help</string>
-	<string name="email_feedback_warning_prompt">To send a private message to gestonvandael15@gmail.com, tap <b>OK</b>. If you aren’t connected to the Internet, the message will not be sent immediately. Do you want to continue?</string>
+	<string name="email_feedback_warning_prompt">To send a private message to Dex studio, tap <b>OK</b>. If you aren’t connected to the Internet, the message will not be sent immediately. Do you want to continue?</string>
 	<string name="feedback_subject">Feedback for %1$s Screen</string>
 	<string name="feedback_message">\n\nPlease enter your feedback in the space below. If you are reporting a problem, please include as much information as possible about the issue.\n\nThanks!\n\n-------------stack trace----------\n%1$s</string>
 	<string name="feedback_device_info">App Version: %1$s\n\nAndroid Version: %2$s\n\nDevice: %3$s</string>
@@ -1094,7 +1094,7 @@
 	<string name="no_email_apps">No email apps found</string>
 	<string name="msg_internet_access_required">Internet access is required.</string>
 	<string name="msg_contact_app_dev_title">Contact App Dev for All</string>
-	<string name="msg_contact_app_dev_description">To report issues, make suggestions, and ask questions, email us at gestonvandael15@gmail.com.
+	<string name="msg_contact_app_dev_description">To report issues, make suggestions, and ask questions, email us at Dex studio.
 		Internet access is required.</string>
 	<string name="dex_studio">Dex studio</string>
 	<string name="feedback_email_subject">Feedback for Dex studio</string>

@@ -69,7 +69,7 @@ class MainFragment : BaseFragment() {
 
 		binding!!.versionLabel.apply {
 			text = BasicBuildInfo.formatVersion()
-			isVisible = BasicBuildInfo.hasReleaseVersion
+			isVisible = true
 		}
 
 		binding!!.headerContainer?.setOnClickListener { ifAttached { openQuickstartPageAction() } }

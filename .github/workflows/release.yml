@@ -1,0 +1,97 @@
+name: Publier une Release
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Liberer de l'espace disque
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost
+
+      # SDK dans un dossier accessible en ecriture (celui de GitHub est protege)
+      - name: Preparer le SDK Android
+        run: |
+          mkdir -p "$HOME/Android/Sdk"
+          echo "ANDROID_HOME=$HOME/Android/Sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$HOME/Android/Sdk" >> "$GITHUB_ENV"
+
+      - name: Ajouter de la memoire (swap)
+        run: |
+          sudo fallocate -l 12G /swap-build
+          sudo chmod 600 /swap-build
+          sudo mkswap /swap-build
+          sudo swapon /swap-build
+          free -h
+
+      - uses: flox/install-flox-action@v2
+
+      - name: Creer google-services.json
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            echo "$GOOGLE_SERVICES_JSON" > app/google-services.json
+          else
+            cat > app/google-services.json <<'JSON'
+          {"project_info":{"project_number":"123456789000","project_id":"dex-studio-local","storage_bucket":"dex-studio-local.appspot.com"},
+           "client":[{"client_info":{"mobilesdk_app_id":"1:123456789000:android:0000000000000000","android_client_info":{"package_name":"org.appdevforall.codeonthego"}},
+           "api_key":[{"current_key":"AIzaSy000000000000000000000000000000000"}]}],"configuration_version":"1"}
+          JSON
+          fi
+
+      # utile si les fichiers ont ete envoyes sans le droit d execution
+      - run: chmod +x gradlew
+
+      - name: Verifier les secrets de signature
+        env:
+          K: ${{ secrets.IDE_SIGNING_KEY_BIN }}
+        run: test -n "$K" || { echo "::error::Ajoutez les 4 secrets IDE_SIGNING_*"; exit 1; }
+
+      - name: Installer advzip
+        run: sudo apt-get update && sudo apt-get install -y advancecomp
+
+      - name: Telecharger les ressources
+        run: flox activate -d flox/base -- ./gradlew :app:assetsDownloadRelease --no-daemon
+
+      - name: Compiler l'APK tout-en-un
+        shell: bash
+        env:
+          IDE_SIGNING_ALIAS: ${{ secrets.IDE_SIGNING_ALIAS }}
+          IDE_SIGNING_STORE_PASS: ${{ secrets.IDE_SIGNING_STORE_PASS }}
+          IDE_SIGNING_KEY_PASS: ${{ secrets.IDE_SIGNING_KEY_PASS }}
+          IDE_SIGNING_KEY_BIN: ${{ secrets.IDE_SIGNING_KEY_BIN }}
+        run: |
+          set -o pipefail
+          flox activate -d flox/base -- ./gradlew :app:assembleV8Release --no-daemon --stacktrace \
+            "-Dorg.gradle.jvmargs=-Xmx8g -XX:MaxMetaspaceSize=2g --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED" \
+            -Dandroid.aapt2.daemonHeapSize=4096M -Dorg.gradle.workers.max=1 -Dorg.gradle.parallel=false \
+            2>&1 | tee build.log
+
+      - name: Afficher l'erreur
+        if: failure()
+        run: |
+          {
+            echo '### Erreur'
+            echo '```'
+            grep -A30 -m1 'What went wrong' build.log || echo 'Voir le journal de l etape en echec'
+            grep -m20 '^e: ' build.log || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publier la Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/v8/release/*.apk dist/DexStudio-v1.3.1-arm64.apk
+          gh release create v1.3.1 dist/*.apk --title "Dex studio v1.3.1" \
+            --notes "Android 64 bits. Code source : ce depot (GPL v3)."

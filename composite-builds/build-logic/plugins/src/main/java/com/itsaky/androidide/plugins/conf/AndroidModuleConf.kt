@@ -267,7 +267,7 @@ private fun Project.configureApplicationDefaults(android: ApplicationExtension) 
 	android.defaultConfig.apply {
 		targetSdk = BuildConfig.TARGET_SDK
 		versionCode = projectVersionCode
-		versionName = rootProject.simpleVersionName
+		versionName = "1.3.1"
 		multiDexEnabled = true
 	}
 

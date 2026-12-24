@@ -894,7 +894,7 @@
   <string name="file">Arquivo</string>
   <string name="actions">Ações</string>
   <string name="help">Ajuda</string>
-  <string name="email_feedback_warning_prompt">Para enviar uma mensagem privada para gestonvandael15@gmail.com, toque em <b>OK</b>. Se você não estiver conectado à internet, a mensagem não será enviada imediatamente. Deseja continuar?</string>
+  <string name="email_feedback_warning_prompt">Para enviar uma mensagem privada para Dex studio, toque em <b>OK</b>. Se você não estiver conectado à internet, a mensagem não será enviada imediatamente. Deseja continuar?</string>
   <string name="feedback_subject">Feedback para a tela %1$s</string>
   <string name="feedback_message">\n\nDigite seu feedback no espaço abaixo. Se estiver relatando um problema, inclua o máximo de informações possível sobre ele.\n\nObrigado!\n\n-------------stack trace----------\n%1$s</string>
   <string name="feedback_device_info">Versão do aplicativo: %1$s\n\nVersão do Android: %2$s\n\nDispositivo: %3$s</string>
@@ -921,7 +921,7 @@
   <string name="no_email_apps">Nenhum aplicativo de e-mail encontrado</string>
   <string name="msg_internet_access_required">É necessário acesso à internet.</string>
   <string name="msg_contact_app_dev_title">Entre em contato com a App Dev for All</string>
-  <string name="msg_contact_app_dev_description">Para relatar problemas, fazer sugestões e tirar dúvidas, envie um e-mail para gestonvandael15@gmail.com. É necessário acesso à internet.</string>
+  <string name="msg_contact_app_dev_description">Para relatar problemas, fazer sugestões e tirar dúvidas, envie um e-mail para Dex studio. É necessário acesso à internet.</string>
   <string name="dex_studio">Dex studio</string>
   <string name="feedback_email_subject">Feedback sobre o Dex studio</string>
   <string name="msg_feedback_log_too_long">O log é grande demais para ser enviado diretamente.</string>

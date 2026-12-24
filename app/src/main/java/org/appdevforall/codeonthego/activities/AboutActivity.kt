@@ -131,55 +131,10 @@ class AboutActivity : EdgeToEdgeIDEActivity() {
 			add(
 				createSimpleIconTextItem(
 					this@AboutActivity,
-					ACTION_WEBSITE,
-					R.drawable.ic_website,
-					R.string.about_option_website,
-					BuildInfo.PROJECT_SITE,
-				),
-			)
-			add(
-				createSimpleIconTextItem(
-					this@AboutActivity,
 					ACTION_EMAIL,
 					R.drawable.ic_email,
 					R.string.about_option_email,
-					getString(R.string.adfa_email),
-				),
-			)
-			add(
-				createSimpleIconTextItem(
-					this@AboutActivity,
-					ACTION_GH_FORUM,
-					R.drawable.ic_github,
-					R.string.discussions_on_telegram,
-					getString(R.string.github_discussions_url),
-				),
-			)
-			add(
-				createSimpleIconTextItem(
-					this@AboutActivity,
-					ACTION_TG_CHANNEL,
-					R.drawable.ic_telegram,
-					R.string.official_tg_channel,
-					getString(R.string.telegram_channel_url),
-				),
-			)
-			add(
-				createSimpleIconTextItem(
-					this@AboutActivity,
-					ACTION_YOUTUBE,
-					R.drawable.ic_youtube,
-					R.string.about_option_youtube,
-					getString(R.string.youtube_channel_url),
-				),
-			)
-			add(
-				createSimpleIconTextItem(
-					this@AboutActivity,
-					ACTION_BILIBILI,
-					R.drawable.ic_bilibili,
-					R.string.about_option_bilibili,
-					getString(R.string.bilibili_video_url),
+					"Nous contacter",
 				),
 			)
 		}
@@ -207,19 +162,7 @@ class AboutActivity : EdgeToEdgeIDEActivity() {
 */
 	@Suppress("KDocUnresolvedReference")
 	private fun createVersionText(): CharSequence {
-		val builder = SpannableStringBuilder()
-		builder.append("v")
-		builder.append(BasicBuildInfo.formatVersion())
-		builder.append("-")
-		builder.append(IDEBuildConfigProvider.getInstance().cpuAbiName)
-		builder.append(" ")
-
-		val colorPositive = ContextCompat.getColor(this, R.color.color_success)
-		val colorNegative = ContextCompat.getColor(this, R.color.color_error)
-
-		appendBuildType(builder, colorPositive, colorNegative)
-
-		return builder
+		return "v1.3.1"
 	}
 
 	private fun appendBuildType(

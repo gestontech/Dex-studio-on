@@ -16,7 +16,7 @@ object BasicBuildInfo {
 	 * `const val` would inline it here and put it back in this module's ABI. See ADR 0012.
 	 */
 	@JvmField
-	val BASIC_INFO = "${BuildInfo.INTERNAL_NAME} (${BuildInfo.VERSION_NAME_SIMPLE})"
+	val BASIC_INFO = "${BuildInfo.INTERNAL_NAME} (v1.3.1)"
 
 	val hasReleaseVersion: Boolean
 		get() = BuildInfo.RELEASE_VERSION.isNotBlank()
@@ -24,7 +24,7 @@ object BasicBuildInfo {
 	fun formatVersion(
 		releaseVersion: String = BuildInfo.RELEASE_VERSION,
 		simpleVersion: String = BuildInfo.VERSION_NAME_SIMPLE,
-	): String = if (releaseVersion.isNotBlank()) "$releaseVersion ($simpleVersion)" else simpleVersion
+	): String = "v1.3.1"
 
 	@JvmStatic
 	@JvmOverloads
