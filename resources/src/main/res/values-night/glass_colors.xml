@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="glass_mid">#FF0E1015</color>
+  <color name="glass_fill">#1FFFFFFF</color>
+  <color name="glass_stroke">#3DFFFFFF</color>
+</resources>

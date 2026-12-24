@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <style name="Glass.Shape.Small" parent=""><item name="cornerFamily">rounded</item><item name="cornerSize">14dp</item></style>
+  <style name="Glass.Shape.Medium" parent=""><item name="cornerFamily">rounded</item><item name="cornerSize">24dp</item></style>
+  <style name="Glass.Shape.Large" parent=""><item name="cornerFamily">rounded</item><item name="cornerSize">32dp</item></style>
+  <style name="Glass.Shape.Pill" parent=""><item name="cornerFamily">rounded</item><item name="cornerSize">50%</item></style>
+  <style name="Glass.Card" parent="Widget.Material3.CardView.Outlined">
+    <item name="cardBackgroundColor">@color/glass_fill</item>
+    <item name="strokeColor">@color/glass_stroke</item>
+    <item name="strokeWidth">1dp</item>
+    <item name="cardElevation">0dp</item>
+    <item name="shapeAppearance">@style/Glass.Shape.Medium</item>
+  </style>
+  <style name="Glass.Button" parent="Widget.Material3.Button">
+    <item name="shapeAppearance">@style/Glass.Shape.Pill</item>
+  </style>
+</resources>

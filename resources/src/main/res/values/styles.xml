@@ -52,13 +52,20 @@
 	<style
 		name="Theme.AndroidIDE.Styled"
 		parent="Theme.AndroidIDE.Base">
-		<item name="shapeAppearanceLargeComponent">@style/AppTheme.ShapeOverlay.Large</item>
+		<item name="shapeAppearanceLargeComponent">@style/Glass.Shape.Large</item>
 		<item name="textAppearanceBodySmall">@style/TextAppearance.AndroidIDE.BodySmall</item>
 		<item name="colorSuccess">@color/green_500</item>
 		<item name="materialButtonOutlinedStyle">@style/Widget.AndroidIDE.Button.OutlinedButton</item>
 		<!-- For a plain MaterialAlertDialogBuilder(context). newMaterialDialogBuilder() uses AppTheme.MaterialAlertDialog,
 			which extends the same overlay. -->
 		<item name="materialAlertDialogTheme">@style/ThemeOverlay.AndroidIDE.MaterialAlertDialog</item>
+		<!-- Style verre -->
+		<item name="android:windowBackground">@drawable/glass_window</item>
+		<item name="materialCardViewStyle">@style/Glass.Card</item>
+		<item name="materialButtonStyle">@style/Glass.Button</item>
+		<item name="shapeAppearanceCornerSmall">@style/Glass.Shape.Small</item>
+		<item name="shapeAppearanceCornerMedium">@style/Glass.Shape.Medium</item>
+		<item name="shapeAppearanceCornerLarge">@style/Glass.Shape.Large</item>
 	</style>
 
 	<style
@@ -94,14 +101,14 @@
 	<style
 		name="TextAppearance.AndroidIDE.BodySmall"
 		parent="TextAppearance.Material3.BodySmall">
-		<item name="android:textColor">@color/material_on_background_disabled</item>
+		<item name="android:textColor">?attr/colorOnSurfaceVariant</item>
 	</style>
 
 	<style
 		name="AppTheme.Splash"
 		parent="Theme.SplashScreen">
 		<item name="windowSplashScreenBackground">@color/splash_bg</item>
-		<item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+		<item name="windowSplashScreenAnimatedIcon">@drawable/dexstudio_brand_mark</item>
 		<item name="windowSplashScreenAnimationDuration">200</item>
 		<item name="postSplashScreenTheme">@style/Theme.AndroidIDE</item>
 		XZ

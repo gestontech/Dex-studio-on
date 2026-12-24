@@ -38,7 +38,7 @@
         android:gravity="center"
         android:text="@string/dex_studio"
         android:textAppearance="@style/TextAppearance.Material3.DisplayLarge"
-        android:textColor="@color/blue_273892"
+        android:textColor="?attr/colorOnSurface"
         app:layout_constraintBottom_toBottomOf="@id/icon"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@id/icon"
@@ -54,7 +54,7 @@
         android:gravity="center"
         android:text="@string/msg_no_internet_no_problem"
         android:textAppearance="@style/TextAppearance.Material3.TitleLarge"
-        android:textColor="@color/blue_273892"
+        android:textColor="?attr/colorOnSurface"
         app:layout_constraintEnd_toEndOf="@id/title"
         app:layout_constraintStart_toStartOf="@id/title"
         app:layout_constraintTop_toBottomOf="@id/title" />
