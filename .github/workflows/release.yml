@@ -56,6 +56,27 @@ jobs:
           K: ${{ secrets.IDE_SIGNING_KEY_BIN }}
         run: test -n "$K" || { echo "::error::Ajoutez les 4 secrets IDE_SIGNING_*"; exit 1; }
 
+      - name: Preparer et tester la cle de signature
+        env:
+          K: ${{ secrets.IDE_SIGNING_KEY_BIN }}
+          A: ${{ secrets.IDE_SIGNING_ALIAS }}
+          S: ${{ secrets.IDE_SIGNING_STORE_PASS }}
+          P: ${{ secrets.IDE_SIGNING_KEY_PASS }}
+        run: |
+          A=$(printf %s "$A" | tr -d '[:space:]')
+          S=$(printf %s "$S" | tr -d '[:space:]')
+          P=$(printf %s "$P" | tr -d '[:space:]')
+          mkdir -p build/signing
+          printf %s "$K" | tr -d '[:space:]' | base64 -d > build/signing/signing-key.jks \
+            || { echo "::error::IDE_SIGNING_KEY_BIN est incomplet ou mal colle"; exit 1; }
+          keytool -list -keystore build/signing/signing-key.jks -storepass "$S" -alias "$A" \
+            || { echo "::error::La cle, IDE_SIGNING_STORE_PASS ou IDE_SIGNING_ALIAS est incorrect"; exit 1; }
+          {
+            echo "IDE_SIGNING_ALIAS=$A"
+            echo "IDE_SIGNING_STORE_PASS=$S"
+            echo "IDE_SIGNING_KEY_PASS=$P"
+          } >> "$GITHUB_ENV"
+
       - name: Installer advzip
         run: sudo apt-get update && sudo apt-get install -y advancecomp
 
@@ -64,11 +85,6 @@ jobs:
 
       - name: Compiler l'APK tout-en-un
         shell: bash
-        env:
-          IDE_SIGNING_ALIAS: ${{ secrets.IDE_SIGNING_ALIAS }}
-          IDE_SIGNING_STORE_PASS: ${{ secrets.IDE_SIGNING_STORE_PASS }}
-          IDE_SIGNING_KEY_PASS: ${{ secrets.IDE_SIGNING_KEY_PASS }}
-          IDE_SIGNING_KEY_BIN: ${{ secrets.IDE_SIGNING_KEY_BIN }}
         run: |
           set -o pipefail
           flox activate -d flox/base -- ./gradlew :app:assembleV8Release --no-daemon --stacktrace \
