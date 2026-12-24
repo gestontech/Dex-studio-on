@@ -50,9 +50,21 @@ jobs:
       - run: chmod +x gradlew
 
       - name: Compiler
-        run: >-
-          flox activate -d flox/base -- ./gradlew :app:assembleV8Debug --no-daemon --max-workers=2 --no-parallel
-          "-Dorg.gradle.jvmargs=-Xmx4g -Dkotlin.daemon.jvm.options=-Xmx3g --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED"
+        shell: bash
+        run: |
+          set -o pipefail
+          flox activate -d flox/base -- ./gradlew :app:assembleV8Debug --no-daemon --stacktrace 2>&1 | tee build.log
+
+      - name: Afficher l'erreur
+        if: failure()
+        run: |
+          {
+            echo '### Erreur'
+            echo '```'
+            grep -A30 -m1 'What went wrong' build.log || tail -n 50 build.log
+            grep -m20 '^e: ' build.log || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         with:
