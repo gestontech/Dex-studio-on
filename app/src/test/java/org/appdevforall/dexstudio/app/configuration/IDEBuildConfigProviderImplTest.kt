@@ -19,8 +19,9 @@ package org.appdevforall.dexstudio.app.configuration
 
 import com.google.common.truth.Truth.assertThat
 import org.appdevforall.dexstudio.BuildConfig.ABI_ARM64_V8A
-import org.appdevforall.dexstudio.BuildConfig.ABI_ARMEABI_V7A
 import org.junit.Test
+
+private const val ABI_ARMEABI_V7A = "armeabi-v7a"
 
 /**
  * @author Akash Yadav
