@@ -22,6 +22,14 @@ jobs:
           echo "ANDROID_HOME=$HOME/Android/Sdk" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$HOME/Android/Sdk" >> "$GITHUB_ENV"
 
+      - name: Ajouter de la memoire (swap)
+        run: |
+          sudo fallocate -l 12G /swap-build
+          sudo chmod 600 /swap-build
+          sudo mkswap /swap-build
+          sudo swapon /swap-build
+          free -h
+
       - uses: flox/install-flox-action@v2
 
       - name: Creer google-services.json
@@ -43,8 +51,8 @@ jobs:
 
       - name: Compiler
         run: >-
-          flox activate -d flox/base -- ./gradlew :app:assembleV8Debug --no-daemon --max-workers=2
-          "-Dorg.gradle.jvmargs=-Xmx6g --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED"
+          flox activate -d flox/base -- ./gradlew :app:assembleV8Debug --no-daemon --max-workers=2 --no-parallel
+          "-Dorg.gradle.jvmargs=-Xmx4g -Dkotlin.daemon.jvm.options=-Xmx3g --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED"
 
       - uses: actions/upload-artifact@v4
         with:
