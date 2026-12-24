@@ -110,6 +110,8 @@ android {
 		}
 		release {
 			manifestPlaceholders["sentryDsn"] = glitchtipDsn
+			// Sans cle personnelle (IDE_SIGNING_*), signer avec la cle de test pour pouvoir installer
+			signingConfig = signingConfigs.findByName("common") ?: signingConfigs.getByName("debug")
 		}
 		create("profileable") {
 			initWith(getByName("release"))

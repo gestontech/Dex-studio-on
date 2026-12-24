@@ -6,7 +6,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,25 +49,20 @@ jobs:
       # utile si les fichiers ont ete envoyes sans le droit d execution
       - run: chmod +x gradlew
 
-      - name: Compiler
+      - name: Installer advzip
+        run: sudo apt-get update && sudo apt-get install -y advancecomp
+
+      - name: Telecharger les ressources
+        run: flox activate -d flox/base -- ./gradlew :app:assetsDownloadRelease --no-daemon
+
+      - name: Compiler l'APK tout-en-un
         shell: bash
         run: |
           set -o pipefail
-          flox activate -d flox/base -- ./gradlew :app:assembleV8Debug --no-daemon --stacktrace 2>&1 | tee build.log
-
-      - name: Creer le fichier de ressources
-        shell: bash
-        run: |
-          set -o pipefail
-          flox activate -d flox/base -- ./gradlew :app:assetsDownloadDebug --no-daemon 2>&1 | tee build.log
-          flox activate -d flox/base -- ./gradlew :app:assembleV8Assets --no-daemon --stacktrace 2>&1 | tee build.log
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: assets-arm64-v8a
-          path: app/build/outputs/assets/assets-arm64-v8a.zip
-          compression-level: 0
-          if-no-files-found: error
+          flox activate -d flox/base -- ./gradlew :app:assembleV8Release --no-daemon --stacktrace \
+            "-Dorg.gradle.jvmargs=-Xmx8g -XX:MaxMetaspaceSize=2g --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED" \
+            -Dandroid.aapt2.daemonHeapSize=4096M -Dorg.gradle.workers.max=1 -Dorg.gradle.parallel=false \
+            2>&1 | tee build.log
 
       - name: Afficher l'erreur
         if: failure()
@@ -75,13 +70,14 @@ jobs:
           {
             echo '### Erreur'
             echo '```'
-            grep -A30 -m1 'What went wrong' build.log || tail -n 50 build.log
+            grep -A30 -m1 'What went wrong' build.log || echo 'Voir le journal de l etape en echec'
             grep -m20 '^e: ' build.log || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         with:
-          name: DexStudio-arm64
-          path: app/build/outputs/apk/v8/debug/*.apk
+          name: DexStudio-complet-arm64
+          path: app/build/outputs/apk/v8/release/*.apk
+          compression-level: 0
           if-no-files-found: error
