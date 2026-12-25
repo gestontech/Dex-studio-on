@@ -1,0 +1,118 @@
+name: AAB Play Store
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Liberer de l'espace disque
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost
+
+      # SDK dans un dossier accessible en ecriture (celui de GitHub est protege)
+      - name: Preparer le SDK Android
+        run: |
+          mkdir -p "$HOME/Android/Sdk"
+          echo "ANDROID_HOME=$HOME/Android/Sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$HOME/Android/Sdk" >> "$GITHUB_ENV"
+
+      - name: Ajouter de la memoire (swap)
+        run: |
+          sudo fallocate -l 12G /swap-build
+          sudo chmod 600 /swap-build
+          sudo mkswap /swap-build
+          sudo swapon /swap-build
+          free -h
+
+      - uses: flox/install-flox-action@v2
+
+      - name: Creer google-services.json
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            echo "$GOOGLE_SERVICES_JSON" > app/google-services.json
+          else
+            cat > app/google-services.json <<'JSON'
+          {"project_info":{"project_number":"123456789000","project_id":"dex-studio-local","storage_bucket":"dex-studio-local.appspot.com"},
+           "client":[{"client_info":{"mobilesdk_app_id":"1:123456789000:android:0000000000000000","android_client_info":{"package_name":"org.appdevforall.codeonthego"}},
+           "api_key":[{"current_key":"AIzaSy000000000000000000000000000000000"}]}],"configuration_version":"1"}
+          JSON
+          fi
+
+      # utile si les fichiers ont ete envoyes sans le droit d execution
+      - run: chmod +x gradlew
+
+      - name: Verifier les secrets de signature
+        env:
+          K: ${{ secrets.IDE_SIGNING_KEY_BIN }}
+        run: test -n "$K" || { echo "::error::Ajoutez les 4 secrets IDE_SIGNING_*"; exit 1; }
+
+      - name: Preparer et tester la cle de signature
+        env:
+          K: ${{ secrets.IDE_SIGNING_KEY_BIN }}
+          A: ${{ secrets.IDE_SIGNING_ALIAS }}
+          S: ${{ secrets.IDE_SIGNING_STORE_PASS }}
+          P: ${{ secrets.IDE_SIGNING_KEY_PASS }}
+        run: |
+          A=$(printf %s "$A" | tr -d '[:space:]')
+          S=$(printf %s "$S" | tr -d '[:space:]')
+          P=$(printf %s "$P" | tr -d '[:space:]')
+          mkdir -p build/signing
+          printf %s "$K" | tr -d '[:space:]' | base64 -d > build/signing/signing-key.jks \
+            || { echo "::error::IDE_SIGNING_KEY_BIN est incomplet ou mal colle"; exit 1; }
+          keytool -list -keystore build/signing/signing-key.jks -storepass "$S" -alias "$A" \
+            || { echo "::error::La cle, IDE_SIGNING_STORE_PASS ou IDE_SIGNING_ALIAS est incorrect"; exit 1; }
+          {
+            echo "IDE_SIGNING_ALIAS=$A"
+            echo "IDE_SIGNING_STORE_PASS=$S"
+            echo "IDE_SIGNING_KEY_PASS=$P"
+          } >> "$GITHUB_ENV"
+
+      - name: Viser l'API 36 (uniquement pour Play)
+        run: |
+          f=composite-builds/build-logic/common/src/main/java/com/itsaky/androidide/build/config/BuildConfig.kt
+          sed -i 's/TARGET_SDK = 28/TARGET_SDK = 36/' "$f"
+          grep -q 'TARGET_SDK = 36' "$f"
+
+      - name: Installer advzip
+        run: sudo apt-get update && sudo apt-get install -y advancecomp
+
+      - name: Telecharger les ressources
+        run: flox activate -d flox/base -- ./gradlew :app:assetsDownloadRelease --no-daemon
+
+      - name: Compiler l'APK tout-en-un
+        shell: bash
+        run: |
+          set -o pipefail
+          flox activate -d flox/base -- ./gradlew :app:bundleV8Release --no-daemon --stacktrace \
+            "-Dorg.gradle.jvmargs=-Xmx8g -XX:MaxMetaspaceSize=2g --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED" \
+            -Dandroid.aapt2.daemonHeapSize=4096M -Dorg.gradle.workers.max=1 -Dorg.gradle.parallel=false \
+            2>&1 | tee build.log
+
+      - name: Afficher l'erreur
+        if: failure()
+        run: |
+          {
+            echo '### Erreur'
+            echo '```'
+            grep -A30 -m1 'What went wrong' build.log || echo 'Voir le journal de l etape en echec'
+            grep -m20 '^e: ' build.log || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Taille de l'AAB
+        run: |
+          ls -lh app/build/outputs/bundle/v8Release/*.aab | awk '{print "### Taille de l AAB : " $5}' >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DexStudio-playstore-aab
+          path: app/build/outputs/bundle/v8Release/*.aab
+          compression-level: 0
+          if-no-files-found: error
