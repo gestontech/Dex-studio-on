@@ -11,6 +11,4 @@
 
 ## Licence
 
-Distribué sous [GPL v3](LICENSE).
-
-## BY GESTON TECH 🆑
+Distribué sous [GPL v3](LICENSE). Basé sur Code on the Go (App Dev for All) et AndroidIDE.

@@ -84,6 +84,27 @@ jobs:
           sed -i 's/testOptions.targetSdk = BuildConfig.TARGET_SDK/testOptions.targetSdk = 28/' "$c"
           grep -q 'testOptions.targetSdk = 28' "$c"
 
+      - name: Ajouter le pack de ressources (Play Asset Delivery)
+        run: |
+          mkdir -p dexassets/src/main/assets
+          echo keep > dexassets/src/main/assets/dexassets.keep
+          cat > dexassets/build.gradle.kts <<'KTS'
+          plugins {
+              id("com.android.asset-pack")
+          }
+          assetPack {
+              packName.set("dexassets")
+              dynamicDelivery {
+                  deliveryType.set("install-time")
+              }
+          }
+          KTS
+          printf '\ninclude(":dexassets")\n' >> settings.gradle.kts
+          printf '\nandroid {\n    assetPacks += ":dexassets"\n}\n' >> app/build.gradle.kts
+          # les regles communes des modules de code ne s'appliquent pas au pack
+          sed -i 's/^subprojects {\r\?$/subprojects {\n\tif (name == "dexassets") return@subprojects/' build.gradle.kts
+          grep -q 'return@subprojects' build.gradle.kts
+
       - name: Installer advzip
         run: sudo apt-get update && sudo apt-get install -y advancecomp
 
@@ -117,13 +138,26 @@ jobs:
           path: build.log
           if-no-files-found: ignore
 
-      - name: Taille de l'AAB
+      - name: Decouper, re-signer et controler l'AAB
+        shell: bash
+        env:
+          S: ${{ secrets.IDE_SIGNING_STORE_PASS }}
+          P: ${{ secrets.IDE_SIGNING_KEY_PASS }}
+          A: ${{ secrets.IDE_SIGNING_ALIAS }}
         run: |
-          ls -lh app/build/outputs/bundle/v8Release/*.aab | awk '{print "### Taille de l AAB : " $5}' >> "$GITHUB_STEP_SUMMARY"
+          set -o pipefail
+          S=$(printf %s "$S" | tr -d '[:space:]'); P=$(printf %s "$P" | tr -d '[:space:]'); A=$(printf %s "$A" | tr -d '[:space:]')
+          mkdir -p dist
+          python3 scripts/split_aab.py app/build/outputs/bundle/v8Release/*.aab dist/DexStudio.aab | tee sizes.txt
+          jarsigner -keystore build/signing/signing-key.jks -storepass "$S" -keypass "$P" \
+            -sigalg SHA256withRSA -digestalg SHA-256 dist/DexStudio.aab "$A" > /dev/null
+          curl -fsSL -o bundletool.jar https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
+          java -jar bundletool.jar validate --bundle=dist/DexStudio.aab > /dev/null
+          { echo '### Tailles'; cat sizes.txt; } >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/upload-artifact@v4
         with:
           name: DexStudio-playstore-aab
-          path: app/build/outputs/bundle/v8Release/*.aab
+          path: dist/DexStudio.aab
           compression-level: 0
           if-no-files-found: error
