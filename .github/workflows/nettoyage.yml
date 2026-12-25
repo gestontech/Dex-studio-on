@@ -1,0 +1,51 @@
+name: Nettoyer le depot
+on:
+  workflow_dispatch:
+    inputs:
+      supprimer:
+        description: "Cocher pour supprimer vraiment (sinon : apercu)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  nettoyage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Retirer les fichiers inutiles
+        shell: bash
+        env:
+          SUPPRIMER: ${{ inputs.supprimer }}
+        run: |
+          set -euo pipefail
+          git rm -r -q --ignore-unmatch \
+            fastlane infra .claude .nyx .mcp.json renovate.json \
+            crowdin.yml crowdin-contributors.json CODEOWNERS .github/CODEOWNERS \
+            .github/FUNDING.yml .github/ISSUE_TEMPLATE \
+            app/src/main/jniLibs/armeabi-v7a \
+            ':(glob)docs/**' ':(exclude,glob)docs/third_party/**' \
+            ':(glob)images/**' ':(exclude)images/icon.png' \
+            ':(glob)*.md' ':(exclude)README.md' \
+            ':(glob)**/.DS_Store' ':(glob)**/*.orig' ':(glob)**/*.bak' \
+            ':(glob)**/dexstudio-cle.jks' ':(glob)**/secrets-github.txt'
+
+          n=$(git diff --cached --name-only | wc -l)
+          {
+            echo "### $n fichier(s) a supprimer"
+            echo '```'
+            git diff --cached --name-only | head -200
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$SUPPRIMER" != "true" ]; then
+            echo "Apercu seulement : rien n'a ete supprime." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "$n" -gt 0 ]; then
+            git config user.name "Dex studio"
+            git config user.email "gestonvandael15@gmail.com"
+            git commit -q -m "Nettoyage des fichiers inutiles"
+            git push
+          fi
