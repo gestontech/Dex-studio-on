@@ -79,6 +79,10 @@ jobs:
           f=composite-builds/build-logic/common/src/main/java/com/itsaky/androidide/build/config/BuildConfig.kt
           sed -i 's/TARGET_SDK = 28/TARGET_SDK = 36/' "$f"
           grep -q 'TARGET_SDK = 36' "$f"
+          # le simulateur de test (Robolectric) qui prepare l'index reste en API 28
+          c=composite-builds/build-logic/plugins/src/main/java/com/itsaky/androidide/plugins/conf/AndroidModuleConf.kt
+          sed -i 's/testOptions.targetSdk = BuildConfig.TARGET_SDK/testOptions.targetSdk = 28/' "$c"
+          grep -q 'testOptions.targetSdk = 28' "$c"
 
       - name: Installer advzip
         run: sudo apt-get update && sudo apt-get install -y advancecomp
@@ -90,21 +94,28 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          flox activate -d flox/base -- ./gradlew :app:bundleV8Release --no-configure-on-demand --no-daemon --stacktrace \
+          flox activate -d flox/base -- ./gradlew :app:bundleV8Release --no-configure-on-demand --continue --no-daemon --stacktrace \
             "-Dorg.gradle.jvmargs=-Xmx8g -XX:MaxMetaspaceSize=2g --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED" \
             -Dandroid.aapt2.daemonHeapSize=4096M -Dorg.gradle.workers.max=1 -Dorg.gradle.parallel=false \
             2>&1 | tee build.log
 
-      - name: Afficher l'erreur
+      - name: Afficher toutes les erreurs
         if: failure()
         run: |
           {
-            echo '### Erreur'
+            echo '### Erreurs'
             echo '```'
-            grep -A30 -m1 'What went wrong' build.log || echo 'Voir le journal de l etape en echec'
-            grep -m20 '^e: ' build.log || true
+            sed -n '/What went wrong/,/\* Try/p' build.log 2>/dev/null | head -150
+            grep -m40 -E '^e: |FAILED$|Caused by: ' build.log 2>/dev/null || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: journal-erreurs
+          path: build.log
+          if-no-files-found: ignore
 
       - name: Taille de l'AAB
         run: |
